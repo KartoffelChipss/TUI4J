@@ -4,18 +4,18 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>org.strassburger</groupId>
-    <artifactId>tui4j</artifactId>
+    <artifactId>termkit4j</artifactId>
     <version>2.2.1</version>
 
     <packaging>jar</packaging>
 
-    <name>TUI4J</name>
-    <url>https://tui4j.strassburger.org/</url>
+    <name>TermKit4J</name>
+    <url>https://termkit4j.strassburger.org/</url>
 
     <licenses>
         <license>
             <name>GNU General Public License v3.0</name>
-            <url>https://github.com/KartoffelChipss/TUI4j/blob/main/LICENSE</url>
+            <url>https://github.com/KartoffelChipss/TermKit4J/blob/main/LICENSE</url>
             <distribution>repo</distribution>
         </license>
     </licenses>
@@ -31,13 +31,13 @@
 
     <issueManagement>
         <system>GitHub Issues</system>
-        <url>https://github.com/KartoffelChipss/TUI4j/issues</url>
+        <url>https://github.com/KartoffelChipss/TermKit4J/issues</url>
     </issueManagement>
 
     <scm>
-        <url>https://github.com/KartoffelChipss/TUI4j</url>
-        <connection>scm:git:git://github.com/KartoffelChipss/TUI4j.git</connection>
-        <developerConnection>scm:git:ssh://github.com/KartoffelChipss/TUI4j.git</developerConnection>
+        <url>https://github.com/KartoffelChipss/TermKit4J</url>
+        <connection>scm:git:git://github.com/KartoffelChipss/TermKit4J.git</connection>
+        <developerConnection>scm:git:ssh://github.com/KartoffelChipss/TermKit4J.git</developerConnection>
     </scm>
 
     <properties>
@@ -157,7 +157,7 @@
                     <relocations>
                         <relocation>
                             <pattern>org.strassburger.colorlab4j</pattern>
-                            <shadedPattern>org.strassburger.tui4j.libs.colorlab4j</shadedPattern>
+                            <shadedPattern>org.strassburger.termkit4j.libs.colorlab4j</shadedPattern>
                         </relocation>
                     </relocations>
                     <artifactSet>

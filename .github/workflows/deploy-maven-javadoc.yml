@@ -37,7 +37,7 @@ jobs:
       - name: Add CNAME file
         run: |
           mkdir -p target/reports/apidocs
-          echo "tui4j.strassburger.org" > target/reports/apidocs/CNAME
+          echo "termkit4j.strassburger.org" > target/reports/apidocs/CNAME
 
       # Step 6: Deploy to GitHub Pages
       - name: Deploy to GitHub Pages
