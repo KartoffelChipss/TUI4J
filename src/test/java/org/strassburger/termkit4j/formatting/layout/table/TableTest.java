@@ -31,9 +31,9 @@ class TableTest {
         return printer.getOutput().replace(System.lineSeparator(), "\n");
     }
 
-    /** Renders at a width small enough that grow never applies. */
+    /** Renders at its natural size: width 0 so grow never applies, and wrapping off so cells are not shrunk. */
     private static String render(Table table) {
-        return render(table, 0);
+        return render(table.wrap(false), 0);
     }
 
     private static String lines(String... lines) {
@@ -491,7 +491,7 @@ class TableTest {
 
     @Test
     void testRenderWithoutGrowIgnoresWidth() {
-        assertEquals(render(nameAgeTable(), 0), render(nameAgeTable(), 200));
+        assertEquals(render(nameAgeTable()), render(nameAgeTable(), 200));
     }
 
     @Test
@@ -626,7 +626,7 @@ class TableTest {
 
     @Test
     void testRenderGrowWidthTooSmallKeepsNaturalWidth() {
-        Table table = new Table().defaultGrow(1).row("abcdef", "b");
+        Table table = new Table().defaultGrow(1).wrap(false).row("abcdef", "b");
 
         assertEquals(lines(
                 "+--------+---+",
@@ -762,7 +762,7 @@ class TableTest {
     @Test
     void testRenderKeepsCellStyles() {
         StyledText bold = StyledText.text("bold", new Style().bold());
-        Table table = new Table().row(List.of(bold));
+        Table table = new Table().wrap(false).row(List.of(bold));
 
         AnsiRenderer ansi = new AnsiRenderer();
         TestPrinter printer = new TestPrinter(ansi);
@@ -776,9 +776,9 @@ class TableTest {
     // ---------------------------------------------------------------------
 
     @Test
-    void testWrapIsOffByDefault() {
-        assertFalse(new Table().wrap());
-        assertTrue(new Table().wrap(true).wrap());
+    void testWrapIsOnByDefault() {
+        assertTrue(new Table().wrap());
+        assertFalse(new Table().wrap(false).wrap());
     }
 
     @Test

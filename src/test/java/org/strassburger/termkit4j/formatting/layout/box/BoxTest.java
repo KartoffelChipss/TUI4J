@@ -21,8 +21,9 @@ class BoxTest {
         return printer.getOutput().replace(System.lineSeparator(), "\n");
     }
 
+    /** Renders at its natural size: width 0 so grow never applies, and wrapping off so content is not shrunk. */
     private static String render(Box box) {
-        return render(box, 0);
+        return render(box.wrap(false), 0);
     }
 
     private static String lines(String... lines) {
@@ -37,7 +38,7 @@ class BoxTest {
         assertSame(BoxStyles.DEFAULT, box.style());
         assertEquals(BoxAlign.START, box.align());
         assertFalse(box.grow());
-        assertFalse(box.wrap());
+        assertTrue(box.wrap());
         assertEquals(BoxTitlePosition.TOP_LEFT, box.titlePosition());
     }
 

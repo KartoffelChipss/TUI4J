@@ -29,7 +29,8 @@ class FlexTextTest {
         FlexText flex = new FlexText()
                 .justify(justify)
                 .gap(gap)
-                .separatorChar(StyledText.text("."));
+                .separatorChar(StyledText.text("."))
+                .wrap(false);
         for (String part : parts) flex.part(part);
         return flex;
     }
@@ -483,9 +484,9 @@ class FlexTextTest {
     }
 
     @Test
-    void testWrapIsOffByDefault() {
-        assertFalse(new FlexText().wrap());
-        assertTrue(new FlexText().wrap(true).wrap());
+    void testWrapIsOnByDefault() {
+        assertTrue(new FlexText().wrap());
+        assertFalse(new FlexText().wrap(false).wrap());
     }
 
     @Test
@@ -496,7 +497,7 @@ class FlexTextTest {
 
     @Test
     void testWrapOffOverflowsOnOneLine() {
-        FlexText flex = flex(FlexJustify.START, 1, "aaa", "bbb", "ccc");
+        FlexText flex = flex(FlexJustify.START, 1, "aaa", "bbb", "ccc").wrap(false);
         assertEquals("aaa.bbb.ccc", renderLines(flex, 7));
     }
 
