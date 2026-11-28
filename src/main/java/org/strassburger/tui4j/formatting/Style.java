@@ -2,6 +2,7 @@ package org.strassburger.tui4j.formatting;
 
 import org.jspecify.annotations.Nullable;
 import org.strassburger.colorlab4j.color.Color;
+import org.strassburger.colorlab4j.gradients.Gradient;
 import org.strassburger.tui4j.formatting.ansi.AnsiCode;
 
 import java.util.Objects;
@@ -19,12 +20,14 @@ public final class Style {
     private final boolean dim;
     private final boolean blinking;
     private final boolean hidden;
+    private final @Nullable Gradient<?> fgGradient;
+    private final @Nullable Gradient<?> bgGradient;
 
     /**
      * Default style
      */
     public Style() {
-        this(null, null, false, false, false, false, false, false, false);
+        this(null, null, false, false, false, false, false, false, false, null, null);
     }
 
     private Style(
@@ -36,7 +39,9 @@ public final class Style {
             boolean italic,
             boolean dim,
             boolean blinking,
-            boolean hidden
+            boolean hidden,
+            @Nullable Gradient<?> fgGradient,
+            @Nullable Gradient<?> bgGradient
     ) {
         this.foreground = foreground;
         this.background = background;
@@ -47,6 +52,8 @@ public final class Style {
         this.dim = dim;
         this.blinking = blinking;
         this.hidden = hidden;
+        this.fgGradient = fgGradient;
+        this.bgGradient = bgGradient;
     }
 
     /**
@@ -62,59 +69,41 @@ public final class Style {
                 other.italic,
                 other.dim,
                 other.blinking,
-                other.hidden
+                other.hidden,
+                other.fgGradient,
+                other.bgGradient
         );
-    }
-
-    /**
-     * Convert this style to ANSI escape codes
-     * @return the ANSI escape codes representing this style
-     */
-    public String toAnsiCodes() {
-        StringBuilder codes = new StringBuilder();
-
-        if (bold) codes.append(AnsiCode.BOLD);
-        if (underline) codes.append(AnsiCode.UNDERLINE);
-        if (inverse) codes.append(AnsiCode.INVERSE);
-        if (italic) codes.append(AnsiCode.ITALIC);
-        if (dim) codes.append(AnsiCode.DIM);
-        if (blinking) codes.append(AnsiCode.BLINK);
-        if (hidden) codes.append(AnsiCode.HIDDEN);
-        if (foreground != null) codes.append(foreground.toAnsi());
-        if (background != null) codes.append(background.toAnsiBackground());
-
-        return codes.toString();
     }
 
 
     public Style fg(Color color) {
         Objects.requireNonNull(color, "Foreground color cannot be null");
-        return new Style(color, background, bold, underline, inverse, italic, dim, blinking, hidden);
+        return new Style(color, background, bold, underline, inverse, italic, dim, blinking, hidden, fgGradient, bgGradient);
     }
 
     public Style bg(Color color) {
         Objects.requireNonNull(color, "Background color cannot be null");
-        return new Style(foreground, color, bold, underline, inverse, italic, dim, blinking, hidden);
+        return new Style(foreground, color, bold, underline, inverse, italic, dim, blinking, hidden, fgGradient, bgGradient);
     }
 
     public Style bold() {
-        return new Style(foreground, background, true, underline, inverse, italic, dim, blinking, hidden);
+        return new Style(foreground, background, true, underline, inverse, italic, dim, blinking, hidden, fgGradient, bgGradient);
     }
 
     public Style underline() {
-        return new Style(foreground, background, bold, true, inverse, italic, dim, blinking, hidden);
+        return new Style(foreground, background, bold, true, inverse, italic, dim, blinking, hidden, fgGradient, bgGradient);
     }
 
     public Style inverse() {
-        return new Style(foreground, background, bold, underline, true, italic, dim, blinking, hidden);
+        return new Style(foreground, background, bold, underline, true, italic, dim, blinking, hidden, fgGradient, bgGradient);
     }
 
     public Style italic() {
-        return new Style(foreground, background, bold, underline, inverse, true, dim, blinking, hidden);
+        return new Style(foreground, background, bold, underline, inverse, true, dim, blinking, hidden, fgGradient, bgGradient);
     }
 
     public Style dim() {
-        return new Style(foreground, background, bold, underline, inverse, italic, true, blinking, hidden);
+        return new Style(foreground, background, bold, underline, inverse, italic, true, blinking, hidden, fgGradient, bgGradient);
     }
 
     /**
@@ -127,7 +116,7 @@ public final class Style {
      * @return a new Style with blinking enabled
      */
     public Style blinking() {
-        return new Style(foreground, background, bold, underline, inverse, italic, dim, true, hidden);
+        return new Style(foreground, background, bold, underline, inverse, italic, dim, true, hidden, fgGradient, bgGradient);
     }
 
     /**
@@ -136,7 +125,31 @@ public final class Style {
      * @return a new Style with hidden enabled
      */
     public Style hidden() {
-        return new Style(foreground, background, bold, underline, inverse, italic, dim, blinking, true);
+        return new Style(foreground, background, bold, underline, inverse, italic, dim, blinking, true, fgGradient, bgGradient);
+    }
+
+    /**
+     * Color the text with a foreground gradient. The gradient is spread across the characters
+     * of each span, so every character gets its own color. If a foreground color is also set,
+     * the gradient takes precedence.
+     * @param gradient the gradient to use for the foreground
+     * @return a new Style with the foreground gradient set
+     */
+    public Style fgGradient(Gradient<?> gradient) {
+        Objects.requireNonNull(gradient, "Gradient cannot be null");
+        return new Style(foreground, background, bold, underline, inverse, italic, dim, blinking, hidden, gradient, bgGradient);
+    }
+
+    /**
+     * Color the background with a gradient. The gradient is spread across the characters
+     * of each span, so every character gets its own background color. If a background color
+     * is also set, the gradient takes precedence.
+     * @param gradient the gradient to use for the background
+     * @return a new Style with the background gradient set
+     */
+    public Style bgGradient(Gradient<?> gradient) {
+        Objects.requireNonNull(gradient, "Gradient cannot be null");
+        return new Style(foreground, background, bold, underline, inverse, italic, dim, blinking, hidden, fgGradient, gradient);
     }
 
 
@@ -176,6 +189,22 @@ public final class Style {
         return hidden;
     }
 
+    /**
+     * Get the foreground gradient of this style
+     * @return the foreground gradient, or {@code null} if none is set
+     */
+    public @Nullable Gradient<?> fgGradient() {
+        return fgGradient;
+    }
+
+    /**
+     * Get the background gradient of this style
+     * @return the background gradient, or {@code null} if none is set
+     */
+    public @Nullable Gradient<?> bgGradient() {
+        return bgGradient;
+    }
+
     @Override
     public String toString() {
         return "Style{" +
@@ -188,26 +217,20 @@ public final class Style {
                 ", dim=" + dim +
                 ", blinking=" + blinking +
                 ", hidden=" + hidden +
+                ", fgGradient=" + fgGradient +
+                ", bgGradient=" + bgGradient +
                 '}';
     }
 
     @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (!(o instanceof Style style)) return false;
-        return bold == style.bold &&
-                underline == style.underline &&
-                inverse == style.inverse &&
-                italic == style.italic &&
-                dim == style.dim &&
-                blinking == style.blinking &&
-                hidden == style.hidden &&
-                Objects.equals(foreground, style.foreground) &&
-                Objects.equals(background, style.background);
+    public boolean equals(@Nullable Object object) {
+        if (object == null || getClass() != object.getClass()) return false;
+        Style style = (Style) object;
+        return bold == style.bold && underline == style.underline && inverse == style.inverse && italic == style.italic && dim == style.dim && blinking == style.blinking && hidden == style.hidden && Objects.equals(foreground, style.foreground) && Objects.equals(background, style.background) && Objects.equals(fgGradient, style.fgGradient) && Objects.equals(bgGradient, style.bgGradient);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(foreground, background, bold, underline, inverse, italic, dim, blinking, hidden);
+        return Objects.hash(foreground, background, bold, underline, inverse, italic, dim, blinking, hidden, fgGradient, bgGradient);
     }
 }

@@ -2,6 +2,7 @@ package org.strassburger.tui4j.formatting;
 
 import org.jspecify.annotations.Nullable;
 import org.strassburger.colorlab4j.color.Color;
+import org.strassburger.colorlab4j.gradients.Gradient;
 
 import java.util.*;
 import java.util.function.Function;
@@ -371,6 +372,28 @@ public final class StyledText {
      */
     public StyledText hidden() {
         return modifyLast(Style::hidden);
+    }
+
+    /**
+     * Color the last span with a foreground gradient spread across its characters.
+     * If the last span also has a foreground color, the gradient takes precedence.
+     * @param gradient the gradient to use for the foreground
+     * @return the modified StyledText
+     */
+    public StyledText fgGradient(Gradient<?> gradient) {
+        Objects.requireNonNull(gradient);
+        return modifyLast(s -> s.fgGradient(gradient));
+    }
+
+    /**
+     * Color the background of the last span with a gradient spread across its characters.
+     * If the last span also has a background color, the gradient takes precedence.
+     * @param gradient the gradient to use for the background
+     * @return the modified StyledText
+     */
+    public StyledText bgGradient(Gradient<?> gradient) {
+        Objects.requireNonNull(gradient);
+        return modifyLast(s -> s.bgGradient(gradient));
     }
 
     private static List<Span> mergeSpans(List<Span> spans) {
