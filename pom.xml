@@ -203,8 +203,8 @@
 
     <repositories>
         <repository>
-            <id>jitpack.io</id>
-            <url>https://jitpack.io</url>
+            <id>strassburger</id>
+            <url>https://maven.strassburger.org/releases</url>
         </repository>
     </repositories>
 
@@ -216,8 +216,8 @@
         </dependency>
         <dependency>
             <groupId>org.strassburger</groupId>
-            <artifactId>colorlab4j</artifactId>
-            <version>1.0.1</version>
+            <artifactId>ColorLab4J</artifactId>
+            <version>1.1.0</version>
         </dependency>
         <dependency>
             <groupId>org.junit.jupiter</groupId>
